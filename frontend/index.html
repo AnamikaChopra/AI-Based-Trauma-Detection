@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TraumaSense AI | Medical Trauma Detection System</title>
+  
+  <!-- Professional Medical Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ================================
+       PROFESSIONAL MEDICAL THEME
+       Refined, Clinical, Trustworthy
+    ================================ */
+    
+    :root {
+      /* Professional Medical Colors */
+      --primary-blue: #0A4D8C;
+      --primary-blue-light: #0E6BB8;
+      --primary-blue-dark: #06366B;
+      --accent-teal: #00A896;
+      --accent-coral: #FF6B6B;
+      --success-green: #06D6A0;
+      --warning-amber: #FFB800;
+      
+      /* Neutral Palette */
+      --white: #FFFFFF;
+      --off-white: #F8FAFB;
+      --light-gray: #E8EDF2;
+      --gray: #B8C4CE;
+      --dark-gray: #4A5568;
+      --charcoal: #2D3748;
+      --black: #1A202C;
+      
+      /* Gradients */
+      --primary-gradient: linear-gradient(135deg, #0A4D8C 0%, #00A896 100%);
+      --hero-gradient: linear-gradient(135deg, rgba(10,77,140,0.95) 0%, rgba(0,168,150,0.95) 100%);
+      --card-gradient: linear-gradient(145deg, #FFFFFF 0%, #F8FAFB 100%);
+      
+      /* Typography */
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      
+      /* Shadows */
+      --shadow-sm: 0 2px 8px rgba(10, 77, 140, 0.08);
+      --shadow-md: 0 4px 16px rgba(10, 77, 140, 0.12);
+      --shadow-lg: 0 8px 32px rgba(10, 77, 140, 0.16);
+      --shadow-xl: 0 16px 48px rgba(10, 77, 140, 0.20);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--off-white);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ================================
+       PROFESSIONAL HEADER
+    ================================ */
+    
+    .header-top {
+      background: var(--primary-blue-dark);
+      color: white;
+      padding: 12px 0;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .header-top-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-top-left {
+      display: flex;
+      gap: 32px;
+    }
+
+    .header-top-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.9;
+      transition: opacity 0.3s;
+    }
+
+    .header-top-item:hover {
+      opacity: 1;
+    }
+
+    .main-header {
+      background: white;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--primary-gradient);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    .logo-text h1 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .logo-text p {
+      font-size: 13px;
+      color: var(--dark-gray);
+      margin-top: 4px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: var(--charcoal);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      position: relative;
+      padding: 8px 0;
+      transition: color 0.3s;
+    }
+
+    .main-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--primary-gradient);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .main-nav a:hover {
+      color: var(--primary-blue);
+    }
+
+    .main-nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ================================
+       HERO SECTION - PROFESSIONAL
+    ================================ */
+    
+    .hero {
+      background: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1920') center/cover;
+      position: relative;
+      padding: 120px 40px;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--hero-gradient);
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      color: white;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h2 {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      max-width: 800px;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    .hero-subtitle {
+      font-size: 20px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+      max-width: 600px;
+      opacity: 0.95;
+      font-weight: 400;
+      animation: fadeInUp 0.8s ease-out 0.6s both;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease-out 0.8s both;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--primary-blue);
+      padding: 18px 40px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-lg);
+      font-family: var(--font-body);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.5);
+      padding: 16px 40px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: var(--font-body);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: white;
+    }
+
+    /* ================================
+       FEATURES SECTION
+    ================================ */
+    
+    .features-section {
+      padding: 100px 40px;
+      background: white;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 80px;
+    }
+
+    .section-label {
+      color: var(--accent-teal);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .section-description {
+      font-size: 18px;
+      color: var(--dark-gray);
+      line-height: 1.8;
+    }
+
+    .features-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-card {
+      background: var(--card-gradient);
+      border: 1px solid var(--light-gray);
+      border-radius: 20px;
+      padding: 48px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 0;
+      background: var(--primary-gradient);
+      transition: height 0.4s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-blue-light);
+    }
+
+    .feature-card:hover::before {
+      height: 100%;
+    }
+
+    .feature-icon {
+      width: 72px;
+      height: 72px;
+      background: var(--primary-gradient);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 16px;
+    }
+
+    .feature-card p {
+      color: var(--dark-gray);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    /* ================================
+       PATIENT PORTAL SECTION
+    ================================ */
+    
+    .portal-section {
+      padding: 100px 40px;
+      background: linear-gradient(180deg, white 0%, var(--off-white) 100%);
+    }
+
+    .portal-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 48px;
+      margin-top: 60px;
+    }
+
+    .portal-card {
+      background: white;
+      border-radius: 24px;
+      padding: 56px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid var(--light-gray);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portal-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 150px;
+      height: 150px;
+      background: var(--primary-gradient);
+      opacity: 0.05;
+      border-radius: 50%;
+      transform: translate(50%, -50%);
+    }
+
+    .portal-card:hover {
+      transform: translateY(-12px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--primary-blue);
+    }
+
+    .portal-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--primary-gradient);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .portal-card h3 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 16px;
+    }
+
+    .portal-card p {
+      color: var(--dark-gray);
+      font-size: 16px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .portal-card input {
+      width: 100%;
+      padding: 18px 24px;
+      border: 2px solid var(--light-gray);
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: var(--font-body);
+      margin-bottom: 20px;
+      transition: all 0.3s;
+      background: var(--off-white);
+    }
+
+    .portal-card input:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(10, 77, 140, 0.1);
+    }
+
+    .portal-card button {
+      width: 100%;
+      padding: 18px 32px;
+      background: var(--primary-gradient);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: var(--font-body);
+      box-shadow: var(--shadow-md);
+    }
+
+    .portal-card button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* ================================
+       STATS SECTION
+    ================================ */
+    
+    .stats-section {
+      background: var(--primary-gradient);
+      padding: 80px 40px;
+      color: white;
+    }
+
+    .stats-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 60px;
+      text-align: center;
+    }
+
+    .stat-item {
+      animation: fadeInUp 0.8s ease-out both;
+    }
+
+    .stat-item:nth-child(1) { animation-delay: 0.1s; }
+    .stat-item:nth-child(2) { animation-delay: 0.2s; }
+    .stat-item:nth-child(3) { animation-delay: 0.3s; }
+    .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 16px;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    /* ================================
+       FOOTER
+    ================================ */
+    
+    .footer {
+      background: var(--charcoal);
+      color: white;
+      padding: 60px 40px 40px;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: white;
+    }
+
+    .footer-text {
+      color: var(--gray);
+      margin-bottom: 32px;
+      font-size: 15px;
+    }
+
+    .footer-team {
+      margin-top: 40px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* ================================
+       PAGE VISIBILITY
+    ================================ */
+    
+    .page {
+      display: none;
+      animation: pageEnter 0.6s ease-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================================
+       INNER PAGES STYLING
+    ================================ */
+    
+    .page-hero {
+      background: var(--primary-gradient);
+      color: white;
+      padding: 100px 40px 80px;
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .page-hero p {
+      font-size: 20px;
+      opacity: 0.95;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .content-section {
+      max-width: 1200px;
+      margin: 0 auto 80px;
+      padding: 0 40px;
+    }
+
+    .content-card {
+      background: white;
+      border-radius: 20px;
+      padding: 60px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--light-gray);
+      margin-bottom: 40px;
+    }
+
+    .content-card h2 {
+      font-family: var(--font-display);
+      font-size: 36px;
+      color: var(--primary-blue);
+      margin-bottom: 24px;
+    }
+
+    .content-card h3 {
+      font-size: 24px;
+      color: var(--primary-blue);
+      margin: 40px 0 16px;
+      font-weight: 600;
+    }
+
+    .content-card p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--dark-gray);
+      margin-bottom: 20px;
+    }
+
+    .content-card ul {
+      margin: 20px 0 20px 24px;
+    }
+
+    .content-card li {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--dark-gray);
+      margin-bottom: 12px;
+      position: relative;
+      padding-left: 12px;
+    }
+
+    .content-card li::before {
+      content: '→';
+      position: absolute;
+      left: -20px;
+      color: var(--accent-teal);
+      font-weight: 700;
+    }
+
+    /* Patient Records Table */
+    .records-table {
+      width: 100%;
+      margin-top: 32px;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .records-table th {
+      background: var(--primary-blue);
+      color: white;
+      padding: 20px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .records-table td {
+      padding: 20px;
+      border-bottom: 1px solid var(--light-gray);
+      color: var(--dark-gray);
+      font-size: 15px;
+    }
+
+    .records-table tbody tr {
+      transition: background 0.2s;
+    }
+
+    .records-table tbody tr:hover {
+      background: var(--off-white);
+    }
+
+    .records-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--charcoal);
+      font-size: 15px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 16px 20px;
+      border: 2px solid var(--light-gray);
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: var(--font-body);
+      transition: all 0.3s;
+      background: var(--off-white);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(10, 77, 140, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .results-box {
+      background: linear-gradient(135deg, rgba(0, 168, 150, 0.05) 0%, rgba(10, 77, 140, 0.05) 100%);
+      border: 2px solid var(--accent-teal);
+      border-radius: 16px;
+      padding: 32px;
+      margin: 32px 0;
+    }
+
+    .results-box h3 {
+      color: var(--accent-teal) !important;
+      margin-top: 0 !important;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(0, 168, 150, 0.1);
+    }
+
+    .result-item:last-child {
+      border-bottom: none;
+    }
+
+    .result-label {
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .result-value {
+      font-weight: 700;
+      color: var(--accent-teal);
+      font-size: 18px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 42px;
+      }
+
+      .section-title {
+        font-size: 36px;
+      }
+
+      .features-grid,
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .main-nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top Header Bar -->
+<div class="header-top">
+  <div class="header-top-content">
+    <div class="header-top-left">
+      <div class="header-top-item">
+        <span>📞</span> +91 7041960296
+      </div>
+      <div class="header-top-item">
+        <span>📧</span> contact@traumasense.ai
+      </div>
+    </div>
+    <div class="header-top-right">
+      <div class="header-top-item">
+        🎓 4th Year Major Project 2026
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Header -->
+<header class="main-header">
+  <div class="header-content">
+    <div class="logo-section">
+      <div class="logo-icon">T</div>
+      <div class="logo-text">
+        <h1>TraumaSense AI</h1>
+        <p>Medical Trauma Detection System</p>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('about')">About</a>
+      <a onclick="showPage('technology')">Technology</a>
+      <a onclick="showPage('team')">Team</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">AI-Powered Medical Innovation</div>
+      <h2>Revolutionizing Trauma Detection with Artificial Intelligence</h2>
+      <p class="hero-subtitle">
+        Advanced deep learning technology for rapid, accurate trauma assessment. 
+        Empowering healthcare professionals with instant diagnostic insights.
+      </p>
+      <div class="cta-buttons">
+        <button class="btn-primary" onclick="showPage('portal')">Access Patient Portal</button>
+        <button class="btn-secondary" onclick="showPage('about')">Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="section-header">
+      <div class="section-label">Advanced Capabilities</div>
+      <h2 class="section-title">Comprehensive Trauma Assessment</h2>
+      <p class="section-description">
+        Our AI-powered system combines cutting-edge technology with medical expertise 
+        to deliver accurate, reliable trauma detection.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔬</div>
+        <h3>Physical Trauma Detection</h3>
+        <p>
+          Advanced CNN-based image analysis using MobileNetV2 architecture. 
+          Processes medical imaging (X-rays, CT scans) to identify fractures, 
+          contusions, and tissue damage with 95% accuracy.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Psychological Assessment</h3>
+        <p>
+          Natural Language Processing for mental health evaluation. 
+          Analyzes patient interviews and behavioral patterns to detect 
+          anxiety, depression, PTSD, and stress-related disorders.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Real-Time Analysis</h3>
+        <p>
+          Instant AI-powered diagnostics with confidence scoring. 
+          Results delivered in seconds, enabling rapid clinical decision-making 
+          and improved patient outcomes.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Patient Data Management</h3>
+        <p>
+          Secure electronic health records system. 
+          Complete trauma history tracking, treatment recommendations, 
+          and longitudinal patient monitoring.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Clinical Accuracy</h3>
+        <p>
+          Validated against medical standards with continuous learning. 
+          Our model improves with each diagnosis, ensuring 
+          state-of-the-art accuracy and reliability.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>HIPAA Compliant</h3>
+        <p>
+          Enterprise-grade security and patient privacy protection. 
+          Encrypted data storage, secure API communication, 
+          and full regulatory compliance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">95%</div>
+        <div class="stat-label">Diagnostic Accuracy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2.3s</div>
+        <div class="stat-label">Average Analysis Time</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">System Availability</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Data Security</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient Portal Section -->
+  <section id="portal" class="portal-section">
+    <div class="portal-container">
+      <div class="section-header">
+        <div class="section-label">Patient Portal</div>
+        <h2 class="section-title">Secure Patient Access</h2>
+        <p class="section-description">
+          Access patient records and initiate new trauma assessments through our secure portal
+        </p>
+      </div>
+
+      <div class="portal-grid">
+        <!-- Existing Patient -->
+        <div class="portal-card">
+          <div class="portal-icon">👤</div>
+          <h3>Existing Patient</h3>
+          <p>Access complete medical history and previous trauma assessments</p>
+          <input type="text" id="existingPatientId" placeholder="Enter Patient ID (e.g., P001)">
+          <button onclick="showPage('existing-records')">View Medical Records</button>
+        </div>
+
+        <!-- New Patient -->
+        <div class="portal-card">
+          <div class="portal-icon">✨</div>
+          <h3>New Patient</h3>
+          <p>Register new patient and begin AI-powered trauma analysis</p>
+          <input type="text" id="newPatientId" placeholder="Create Patient ID">
+          <button onclick="showPage('new-patient')">Start Assessment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="about" class="page">
+  <div class="page-hero">
+    <h1>About TraumaSense AI</h1>
+    <p>Understanding trauma and the transformative role of artificial intelligence in modern healthcare</p>
+  </div>
+
+  <div class="content-section">
+    <div class="content-card">
+      <h2>Understanding Trauma</h2>
+      
+      <h3>What is Trauma?</h3>
+      <p>
+        Trauma encompasses both physical injuries and psychological responses to distressing events. 
+        Physical trauma includes fractures, contusions, lacerations, and internal injuries, 
+        while psychological trauma manifests as anxiety, depression, PTSD, and other mental health conditions. 
+        Early detection and intervention are critical for optimal patient outcomes.
+      </p>
+
+      <h3>The Importance of Early Detection</h3>
+      <p>
+        Timely trauma assessment enables:
+      </p>
+      <ul>
+        <li>Rapid medical intervention and treatment initiation</li>
+        <li>Reduced risk of long-term complications and disability</li>
+        <li>Prevention of chronic pain and psychological disorders</li>
+        <li>Improved patient prognosis and quality of life</li>
+        <li>Optimized resource allocation in emergency settings</li>
+      </ul>
+
+      <h3>Limitations of Traditional Diagnosis</h3>
+      <p>
+        Manual trauma assessment faces significant challenges:
+      </p>
+      <ul>
+        <li>Time-intensive examination processes causing treatment delays</li>
+        <li>Subjective interpretation varying between practitioners</li>
+        <li>Dependency on specialist availability and expertise</li>
+        <li>Human fatigue affecting diagnostic accuracy in emergency settings</li>
+        <li>Limited accessibility in rural and underserved communities</li>
+        <li>Inconsistent evaluation protocols across institutions</li>
+      </ul>
+
+      <h3>The AI Revolution in Healthcare</h3>
+      <p>
+        Our artificial intelligence solution delivers:
+      </p>
+      <ul>
+        <li>Instantaneous, data-driven analysis with consistent accuracy</li>
+        <li>Multi-modal assessment (imaging, audio, text analysis)</li>
+        <li>24/7 availability without fatigue or cognitive bias</li>
+        <li>Continuous learning and improvement from clinical data</li>
+        <li>Standardized, evidence-based evaluation protocols</li>
+        <li>Seamless integration with existing healthcare infrastructure</li>
+        <li>Scalable deployment across diverse healthcare settings</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- TECHNOLOGY PAGE -->
+<div id="technology" class="page">
+  <div class="page-hero">
+    <h1>Our Technology</h1>
+    <p>Advanced AI architecture powering next-generation trauma detection</p>
+  </div>
+
+  <div class="content-section">
+    <div class="content-card">
+      <h2>Technical Architecture</h2>
+      
+      <h3>Physical Trauma Detection</h3>
+      <p>
+        Our physical trauma detection system employs state-of-the-art deep learning:
+      </p>
+      <ul>
+        <li><strong>MobileNetV2 Architecture:</strong> Lightweight, efficient CNN optimized for medical imaging</li>
+        <li><strong>Transfer Learning:</strong> Leverages pre-trained ImageNet weights for enhanced accuracy</li>
+        <li><strong>Image Processing Pipeline:</strong> Advanced preprocessing with normalization and augmentation</li>
+        <li><strong>Multi-class Classification:</strong> Detects fractures, contusions, and tissue damage</li>
+        <li><strong>Confidence Scoring:</strong> Probability-based assessment with clinical validation</li>
+        <li><strong>Model Performance:</strong> 95% accuracy on validated medical imaging datasets</li>
+      </ul>
+
+      <h3>Psychological Trauma Assessment</h3>
+      <p>
+        Advanced natural language processing for mental health evaluation:
+      </p>
+      <ul>
+        <li><strong>NLP Architecture:</strong> Keyword extraction and semantic analysis</li>
+        <li><strong>Sentiment Analysis:</strong> Multi-class emotion classification</li>
+        <li><strong>Speech Processing:</strong> Audio feature extraction and vocal stress detection</li>
+        <li><strong>Clinical Alignment:</strong> DSM-5 diagnostic criteria integration</li>
+        <li><strong>Machine Learning:</strong> Ensemble models with continuous improvement</li>
+      </ul>
+
+      <h3>System Infrastructure</h3>
+      <ul>
+        <li><strong>Frontend:</strong> Modern HTML5, CSS3, JavaScript (SPA architecture)</li>
+        <li><strong>Backend:</strong> Python Flask RESTful API</li>
+        <li><strong>Database:</strong> JSON-based storage (scalable to PostgreSQL)</li>
+        <li><strong>ML Framework:</strong> TensorFlow/Keras for model training and inference</li>
+        <li><strong>Deployment:</strong> Docker containerization, cloud-ready architecture</li>
+        <li><strong>Security:</strong> Encrypted data transmission and storage</li>
+      </ul>
+
+      <h3>Model Specifications</h3>
+      <p>
+        <strong>Input:</strong> 128×128 RGB medical images<br>
+        <strong>Output:</strong> Binary classification (0.0-1.0 probability)<br>
+        <strong>Processing Time:</strong> ~2-3 seconds per analysis<br>
+        <strong>Model Size:</strong> 11 MB (optimized for deployment)<br>
+        <strong>Classification Thresholds:</strong>
+      </p>
+      <ul>
+        <li>< 0.45: Normal (No significant trauma)</li>
+        <li>0.45-0.75: Mild Trauma (Medical consultation recommended)</li>
+        <li>> 0.75: Severe Trauma (Immediate intervention required)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM PAGE -->
+<div id="team" class="page">
+  <div class="page-hero">
+    <h1>Our Team</h1>
+    <p>Meet the innovators behind TraumaSense AI</p>
+  </div>
+
+  <div class="content-section">
+    <div class="content-card">
+      <h2>Project Team</h2>
+      <p style="text-align: center; font-size: 18px; margin-bottom: 40px;">
+        <strong>4th Year B.Tech | Computer Science & Engineering</strong><br>
+        Academic Year 2025-2026
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 48px;">
+        <div style="background: var(--off-white); padding: 32px; border-radius: 16px; border-left: 4px solid var(--accent-teal);">
+          <h3 style="color: var(--accent-teal); margin-top: 0;">Team Leader</h3>
+          <h4 style="font-size: 22px; margin: 12px 0;">Harshita Joshi</h4>
+          <p style="margin: 8px 0;"><strong>Roll No:</strong> 2218828</p>
+          <p style="margin: 8px 0;"><strong>Section:</strong> K2</p>
+          <p style="margin: 8px 0;"><strong>Email:</strong> harshita.joshi19100@gmail.com</p>
+          <p style="margin: 8px 0;"><strong>Phone:</strong> +91 7041960296</p>
+        </div>
+
+        <div style="background: var(--off-white); padding: 32px; border-radius: 16px; border-left: 4px solid var(--primary-blue);">
+          <h3 style="color: var(--primary-blue); margin-top: 0;">Team Member</h3>
+          <h4 style="font-size: 22px; margin: 12px 0;">Kajal</h4>
+          <p style="margin: 8px 0;"><strong>Roll No:</strong> 122234</p>
+          <p style="margin: 8px 0;"><strong>Section:</strong> K2</p>
+          <p style="margin: 8px 0;"><strong>Email:</strong> kajal@student.edu</p>
+          <p style="margin: 8px 0;"><strong>Phone:</strong> +91 7041960296</p>
+        </div>
+
+        <div style="background: var(--off-white); padding: 32px; border-radius: 16px; border-left: 4px solid var(--primary-blue);">
+          <h3 style="color: var(--primary-blue); margin-top: 0;">Team Member</h3>
+          <h4 style="font-size: 22px; margin: 12px 0;">Anamika</h4>
+          <p style="margin: 8px 0;"><strong>Roll No:</strong> 122234</p>
+          <p style="margin: 8px 0;"><strong>Section:</strong> XX</p>
+          <p style="margin: 8px 0;"><strong>Email:</strong> anamika@student.edu</p>
+          <p style="margin: 8px 0;"><strong>Phone:</strong> +91 1236789</p>
+        </div>
+
+        <div style="background: var(--off-white); padding: 32px; border-radius: 16px; border-left: 4px solid var(--primary-blue);">
+          <h3 style="color: var(--primary-blue); margin-top: 0;">Team Member</h3>
+          <h4 style="font-size: 22px; margin: 12px 0;">Shalvi</h4>
+          <p style="margin: 8px 0;"><strong>Roll No:</strong> 122234</p>
+          <p style="margin: 8px 0;"><strong>Section:</strong> K2</p>
+          <p style="margin: 8px 0;"><strong>Email:</strong> shalvi@student.edu</p>
+          <p style="margin: 8px 0;"><strong>Phone:</strong> +91 1236789</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 60px; padding: 40px; background: linear-gradient(135deg, rgba(10,77,140,0.05) 0%, rgba(0,168,150,0.05) 100%); border-radius: 16px;">
+        <h3 style="text-align: center; color: var(--primary-blue);">Project Information</h3>
+        <p style="text-align: center; font-size: 17px; line-height: 2; margin-top: 24px;">
+          <strong>Project Title:</strong> AI-Powered Trauma Detection System<br>
+          <strong>Department:</strong> Computer Science & Engineering<br>
+          <strong>Institution:</strong> [University Name]<br>
+          <strong>Project Guide:</strong> [Faculty Name]<br>
+          <strong>Duration:</strong> August 2025 - April 2026
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEW PATIENT PAGE -->
+<div id="new-patient" class="page">
+  <div class="page-hero">
+    <h1>New Patient Registration</h1>
+    <p>Enter patient details to begin AI-powered trauma assessment</p>
+  </div>
+
+  <div class="content-section">
+    <div class="content-card">
+      <h2>Patient Information</h2>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+        <div class="form-group">
+          <label>Patient Name *</label>
+          <input type="text" id="patientName" placeholder="Enter full name">
+        </div>
+
+        <div class="form-group">
+          <label>Patient ID *</label>
+          <input type="text" id="patientId" placeholder="e.g., P001">
+        </div>
+
+        <div class="form-group">
+          <label>Gender</label>
+          <input type="text" id="gender" placeholder="Male/Female/Other">
+        </div>
+
+        <div class="form-group">
+          <label>Age</label>
+          <input type="text" id="age" placeholder="Enter age">
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" id="phone" placeholder="+91 XXXXXXXXXX">
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="text" id="email" placeholder="patient@email.com">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Address</label>
+        <textarea id="address" placeholder="Enter complete address"></textarea>
+      </div>
+
+      <h3 style="margin-top: 48px; margin-bottom: 24px;">Select Analysis Type</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+        <button class="btn-primary" onclick="showPage('physical-analysis')">
+          🔬 Physical Trauma Analysis
+        </button>
+        <button class="btn-secondary" onclick="showPage('psychological-analysis')" style="color: var(--primary-blue); border-color: var(--primary-blue);">
+          🧠 Psychological Assessment
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHYSICAL ANALYSIS PAGE -->
+<div id="physical-analysis" class="page">
+  <div class="page-hero">
+    <h1>Physical Trauma Detection</h1>
+    <p>AI-powered medical image analysis using CNN</p>
+  </div>
+
+  <div class="content-section">
+    <div class="content-card">
+      <h2>Upload Medical Imaging</h2>
+      <p><strong>Supported formats:</strong> X-Ray, CT Scan, MRI (JPG, PNG, DICOM)</p>
+
+      <div class="form-group" style="margin-top: 32px;">
+        <label>Select Medical Image</label>
+        <input type="file" id="physicalImageUpload" accept="image/*">
+      </div>
+
+      <button class="btn-primary" id="analyzePhysicalBtn" onclick="analyzePhysical()" style="margin-top: 24px;">
+        🔬 Analyze with AI
+      </button>
+
+      <div id="physicalResults" class="results-box" style="display: none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;">Analysis Results</h3>
+          <button id="speakPhysicalBtn" onclick="speakPhysicalResults()"
+            style="background:linear-gradient(135deg,#0A4D8C,#00A896);color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;">
+            🔊 Read Results
+          </button>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Detected Injury:</span>
+          <span class="result-value" id="detectedInjury">-</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Severity Level:</span>
+          <span class="result-value" id="injurySeverity">-</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Confidence Score:</span>
+          <span class="result-value" id="injuryConfidence">-</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Recommendation:</span>
+          <span class="result-value" id="injuryRecommendation" style="font-size: 14px;">-</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="savePhysicalRecord()" style="margin-top: 24px; background: var(--success-green);">
+        💾 Save to Medical Records
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PSYCHOLOGICAL ANALYSIS PAGE -->
+<div id="psychological-analysis" class="page">
+  <div class="page-hero">
+    <h1>Psychological Trauma Assessment</h1>
+    <p>DistilBERT Emotion AI + Whisper Speech-to-Text</p>
+  </div>
+  <div class="content-section">
+    <div class="content-card">
+      <h2>Patient Interview</h2>
+
+      <div class="form-group">
+        <label>📝 Emotional &amp; Mental State Description</label>
+        <textarea id="emotionalState"
+          placeholder="Describe patient's emotional state, behavioral patterns, symptoms, concerns..."
+          style="min-height: 140px;"></textarea>
+      </div>
+
+      <div class="form-group" style="background:#f0f7ff;border-radius:12px;padding:20px;border:2px dashed #0A4D8C;">
+        <label style="font-size:16px;font-weight:700;color:#0A4D8C;">🎤 Audio Analysis (Whisper AI)</label>
+        <p style="font-size:13px;color:#666;margin:6px 0 16px;">Record live or upload an audio file — Whisper transcribes it, then DistilBERT analyses the emotion.</p>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+          <button id="recordBtn" onclick="startRecording()"
+            style="background:#0A4D8C;color:white;border:none;padding:12px 24px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;">
+            🔴 Start Recording
+          </button>
+          <button id="stopBtn" onclick="stopRecording()" disabled
+            style="background:#FF6B6B;color:white;border:none;padding:12px 24px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;opacity:0.5;">
+            ⏹ Stop Recording
+          </button>
+          <span id="recordTimer" style="display:none;align-self:center;color:#FF6B6B;font-weight:700;font-size:14px;">⏱ Recording: 0s</span>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label style="font-size:13px;font-weight:600;color:#444;">Or Upload Audio File (.wav/.mp3/.m4a):</label>
+          <input type="file" id="psychAudioUpload" accept="audio/*"
+            style="display:block;margin-top:8px;font-size:13px;" onchange="previewAudio()">
+        </div>
+
+        <audio id="audioPreview" controls style="display:none;width:100%;margin-top:8px;border-radius:8px;"></audio>
+
+        <div id="transcriptionBox" style="display:none;margin-top:16px;background:white;border-radius:8px;padding:14px;border:1px solid #ddd;">
+          <label style="font-size:12px;font-weight:700;color:#0A4D8C;text-transform:uppercase;letter-spacing:1px;">📄 Whisper Transcription:</label>
+          <p id="transcribedText" style="margin-top:8px;font-size:14px;color:#333;line-height:1.6;"></p>
+          <p id="detectedLang" style="margin-top:4px;font-size:12px;color:#888;"></p>
+        </div>
+
+        <button id="analyzeAudioBtn" onclick="analyzeAudio()"
+          style="margin-top:16px;background:linear-gradient(135deg,#0A4D8C,#00A896);color:white;border:none;padding:14px 28px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:700;width:100%;">
+          🎙️ Transcribe &amp; Analyse Audio
+        </button>
+      </div>
+
+      <button class="btn-primary" id="analyzePsychBtn" onclick="analyzePsychological()" style="margin-top:8px;">
+        🧠 Analyse Text with DistilBERT
+      </button>
+
+      <div id="psychResults" class="results-box" style="display:none;margin-top:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;">🧠 Assessment Results</h3>
+          <button id="speakPsychBtn" onclick="speakPsychResults()"
+            style="background:linear-gradient(135deg,#0A4D8C,#00A896);color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700;">
+            🔊 Read Results
+          </button>
+        </div>
+        <div id="emotionBadge" style="display:none;margin-bottom:16px;">
+          <span style="font-size:13px;font-weight:600;color:#555;">Detected Emotion: </span>
+          <span id="emotionLabel" style="background:#0A4D8C;color:white;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700;"></span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Detected Condition:</span>
+          <span class="result-value" id="detectedCondition">-</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Severity Level:</span>
+          <span class="result-value" id="conditionSeverity">-</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Confidence Score:</span>
+          <span class="result-value" id="conditionConfidence">-</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Recommended Treatment:</span>
+          <span class="result-value" id="conditionTreatment" style="font-size:14px;">-</span>
+        </div>
+        <div id="allEmotionsBox" style="display:none;margin-top:16px;">
+          <p style="font-size:13px;font-weight:700;color:#0A4D8C;margin-bottom:10px;">All Emotion Scores:</p>
+          <div id="allEmotionBars"></div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="savePsychologicalRecord()"
+        style="margin-top:24px;background:var(--success-green);">
+        💾 Save Assessment
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- EXISTING RECORDS PAGE -->
+<div id="existing-records" class="page">
+  <div class="page-hero">
+    <h1>Patient Medical Records</h1>
+    <p>Access comprehensive trauma history and analysis</p>
+  </div>
+
+  <div class="content-section">
+    <div class="content-card">
+      <div style="display: flex; gap: 16px; margin-bottom: 32px;">
+        <input type="text" id="searchPatientId" placeholder="Enter Patient ID" style="flex: 1; padding: 16px 20px; border: 2px solid var(--light-gray); border-radius: 12px; font-size: 16px;">
+        <button class="btn-primary" onclick="searchRecords()" style="width: auto; padding: 16px 40px;">
+          🔍 Search Records
+        </button>
+      </div>
+
+      <div style="display: flex; gap: 16px; margin-bottom: 32px;">
+        <button class="btn-secondary" onclick="loadPhysicalRecords()" style="flex: 1; color: var(--primary-blue); border-color: var(--primary-blue);">
+          🩺 Physical Trauma Records
+        </button>
+        <button class="btn-secondary" onclick="loadPsychologicalRecords()" style="flex: 1; color: var(--primary-blue); border-color: var(--primary-blue);">
+          🧠 Psychological Records
+        </button>
+      </div>
+
+      <h3>Physical Trauma Records</h3>
+      <table class="records-table">
+        <thead>
+          <tr>
+            <th>Patient ID</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th>Injury Detected</th>
+            <th>Severity</th>
+            <th>Date/Time</th>
+          </tr>
+        </thead>
+        <tbody id="physicalTable">
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 40px; color: var(--gray);">
+              No records found. Use search above to find patient records.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top: 48px;">Psychological Assessment Records</h3>
+      <table class="records-table">
+        <thead>
+          <tr>
+            <th>Patient ID</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th>Condition</th>
+            <th>Severity</th>
+            <th>Date/Time</th>
+          </tr>
+        </thead>
+        <tbody id="psychTable">
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 40px; color: var(--gray);">
+              No records found. Use search above to find patient records.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-logo">TraumaSense AI</div>
+    <p class="footer-text">
+      Advanced Medical Trauma Detection System<br>
+      Powered by Artificial Intelligence
+    </p>
+    <p style="color: var(--gray); margin-top: 8px;">
+      © 2026 TraumaSense AI | All Rights Reserved
+    </p>
+    <div class="footer-team">
+      <strong>4th Year Major Project</strong><br>
+      Department of Computer Science & Engineering<br>
+      Team: Harshita Joshi (Leader), Kajal, Anamika, Shalvi<br>
+      Academic Year 2025-2026
+    </div>
+  </div>
+</footer>
+
+<script>
+// API Configuration
+const API_URL = 'http://localhost:5000/api';
+let currentAnalysis = null;
+let currentPatientData = {};
+
+// Page Navigation
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+  const targetPage = document.getElementById(pageId);
+  if (targetPage) {
+    targetPage.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// Get Input Value
+function getValue(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
+
+// Store Patient Info
+function storePatientInfo() {
+  currentPatientData = {
+    patientId: getValue('patientId') || 'P' + Date.now().toString().slice(-6),
+    name: getValue('patientName'),
+    gender: getValue('gender'),
+    age: getValue('age'),
+    phone: getValue('phone'),
+    email: getValue('email'),
+    address: getValue('address')
+  };
+  
+  if (!getValue('patientId')) {
+    document.getElementById('patientId').value = currentPatientData.patientId;
+  }
+}
+
+// Physical Trauma Analysis
+async function analyzePhysical() {
+  const fileInput = document.getElementById('physicalImageUpload');
+  
+  if (!fileInput.files.length) {
+    alert("⚠️ Please upload a medical image");
+    return;
+  }
+  
+  const btn = document.getElementById('analyzePhysicalBtn');
+  btn.innerHTML = '<span style="display:inline-block;animation:spin 1s linear infinite">⚙️</span> Analyzing...';
+  btn.disabled = true;
+  
+  try {
+    const formData = new FormData();
+    formData.append('image', fileInput.files[0]);
+    
+    const response = await fetch(`${API_URL}/analyze/physical`, {
+      method: 'POST',
+      body: formData
+    });
+    
+    if (!response.ok) throw new Error('Analysis failed');
+    
+    const data = await response.json();
+    currentAnalysis = data;
+    
+    document.getElementById('detectedInjury').textContent = data.injury;
+    document.getElementById('injurySeverity').textContent = data.severity;
+    document.getElementById('injuryConfidence').textContent = data.confidence;
+    document.getElementById('injuryRecommendation').textContent = data.recommendation;
+    
+    document.getElementById('physicalResults').style.display = 'block';
+    alert('✅ Analysis completed successfully!');
+    
+  } catch (error) {
+    alert('❌ Analysis failed: ' + error.message);
+  } finally {
+    btn.innerHTML = '🔬 Analyze with AI';
+    btn.disabled = false;
+  }
+}
+
+// Psychological Analysis
+async function analyzePsychological() {
+  const emotionalState = getValue('emotionalState');
+  
+  if (!emotionalState) {
+    alert("⚠️ Please describe the patient's emotional state");
+    return;
+  }
+  
+  const btn = document.getElementById('analyzePsychBtn');
+  btn.innerHTML = '<span style="display:inline-block;animation:spin 1s linear infinite">⚙️</span> Processing...';
+  btn.disabled = true;
+  
+  try {
+    const response = await fetch(`${API_URL}/analyze/psychological`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: emotionalState })
+    });
+    
+    if (!response.ok) throw new Error('Analysis failed');
+    
+    const data = await response.json();
+    currentAnalysis = data;
+    
+    document.getElementById('detectedCondition').textContent = data.condition;
+    document.getElementById('conditionSeverity').textContent = data.severity;
+    document.getElementById('conditionConfidence').textContent = data.confidence;
+    document.getElementById('conditionTreatment').textContent = data.recommendation;
+    
+    document.getElementById('psychResults').style.display = 'block';
+    alert('✅ Assessment completed successfully!');
+    
+  } catch (error) {
+    alert('❌ Analysis failed: ' + error.message);
+  } finally {
+    btn.innerHTML = '🧠 Analyze with NLP';
+    btn.disabled = false;
+  }
+}
+
+// Save Physical Record
+async function savePhysicalRecord() {
+  storePatientInfo();
+  
+  if (!currentPatientData.name) {
+    alert("⚠️ Please fill in patient details");
+    return;
+  }
+  
+  if (!currentAnalysis) {
+    alert("⚠️ Please analyze image first");
+    return;
+  }
+  
+  try {
+    const recordData = {
+      ...currentPatientData,
+      type: 'physical',
+      injury: currentAnalysis.injury,
+      severity: currentAnalysis.severity,
+      confidence: currentAnalysis.confidence,
+      recommendation: currentAnalysis.recommendation,
+      timestamp: new Date().toLocaleString()
+    };
+    
+    const response = await fetch(`${API_URL}/patient/save`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(recordData)
+    });
+    
+    if (!response.ok) throw new Error('Save failed');
+    
+    alert(`✅ Record saved successfully for ${currentPatientData.name}`);
+    currentAnalysis = null;
+    currentPatientData = {};
+    showPage('home');
+    
+  } catch (error) {
+    alert('❌ Save failed: ' + error.message);
+  }
+}
+
+// Save Psychological Record
+async function savePsychologicalRecord() {
+  storePatientInfo();
+  
+  if (!currentPatientData.name) {
+    alert("⚠️ Please fill in patient details");
+    return;
+  }
+  
+  if (!currentAnalysis) {
+    alert("⚠️ Please complete assessment first");
+    return;
+  }
+  
+  try {
+    const recordData = {
+      ...currentPatientData,
+      type: 'psychological',
+      emotionalState: getValue('emotionalState'),
+      condition: currentAnalysis.condition,
+      severity: currentAnalysis.severity,
+      confidence: currentAnalysis.confidence,
+      recommendation: currentAnalysis.recommendation,
+      timestamp: new Date().toLocaleString()
+    };
+    
+    const response = await fetch(`${API_URL}/patient/save`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(recordData)
+    });
+    
+    if (!response.ok) throw new Error('Save failed');
+    
+    alert(`✅ Assessment saved successfully for ${currentPatientData.name}`);
+    currentAnalysis = null;
+    currentPatientData = {};
+    showPage('home');
+    
+  } catch (error) {
+    alert('❌ Save failed: ' + error.message);
+  }
+}
+
+// Load Records
+async function searchRecords() {
+  const patientId = getValue('searchPatientId');
+  if (!patientId) {
+    alert("⚠️ Please enter a Patient ID");
+    return;
+  }
+  
+  await loadPhysicalRecords();
+  await loadPsychologicalRecords();
+}
+
+async function loadPhysicalRecords() {
+  const patientId = getValue('searchPatientId');
+  if (!patientId) return;
+  
+  try {
+    const response = await fetch(`${API_URL}/patient/search/${patientId}/physical`);
+    const data = await response.json();
+    
+    const table = document.getElementById('physicalTable');
+    
+    if (!data.records || data.records.length === 0) {
+      table.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 40px;">No physical trauma records found for Patient ID: ${patientId}</td></tr>`;
+      return;
+    }
+    
+    table.innerHTML = '';
+    data.records.forEach(r => {
+      table.innerHTML += `
+        <tr>
+          <td>${r.patientId}</td>
+          <td>${r.name}</td>
+          <td>${r.gender || 'N/A'}</td>
+          <td>${r.phone || 'N/A'}</td>
+          <td>${r.injury}</td>
+          <td>${r.severity}</td>
+          <td>${r.timestamp}</td>
+        </tr>
+      `;
+    });
+    
+  } catch (error) {
+    alert('❌ Search failed: ' + error.message);
+  }
+}
+
+async function loadPsychologicalRecords() {
+  const patientId = getValue('searchPatientId');
+  if (!patientId) return;
+  
+  try {
+    const response = await fetch(`${API_URL}/patient/search/${patientId}/psychological`);
+    const data = await response.json();
+    
+    const table = document.getElementById('psychTable');
+    
+    if (!data.records || data.records.length === 0) {
+      table.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 40px;">No psychological records found for Patient ID: ${patientId}</td></tr>`;
+      return;
+    }
+    
+    table.innerHTML = '';
+    data.records.forEach(r => {
+      table.innerHTML += `
+        <tr>
+          <td>${r.patientId}</td>
+          <td>${r.name}</td>
+          <td>${r.gender || 'N/A'}</td>
+          <td>${r.phone || 'N/A'}</td>
+          <td>${r.condition}</td>
+          <td>${r.severity}</td>
+          <td>${r.timestamp}</td>
+        </tr>
+      `;
+    });
+    
+  } catch (error) {
+    alert('❌ Search failed: ' + error.message);
+  }
+}
+
+// Add CSS for spinner animation
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+`;
+document.head.appendChild(style);
+
+console.log('TraumaSense AI - Professional Medical System Loaded');
+
+// ── Audio Recording ────────────────────────────────────
+let mediaRecorder = null;
+let audioChunks   = [];
+let recordInterval = null;
+let recordSeconds  = 0;
+let recordedBlob   = null;
+
+async function startRecording() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRecorder = new MediaRecorder(stream);
+    audioChunks = [];
+    recordSeconds = 0;
+    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+    mediaRecorder.onstop = () => {
+      recordedBlob = new Blob(audioChunks, { type: 'audio/wav' });
+      const preview = document.getElementById('audioPreview');
+      preview.src = URL.createObjectURL(recordedBlob);
+      preview.style.display = 'block';
+    };
+    mediaRecorder.start();
+    document.getElementById('recordBtn').disabled = true;
+    document.getElementById('stopBtn').disabled = false;
+    document.getElementById('stopBtn').style.opacity = '1';
+    document.getElementById('recordTimer').style.display = 'inline';
+    recordInterval = setInterval(() => {
+      recordSeconds++;
+      document.getElementById('recordTimer').textContent = `⏱ Recording: ${recordSeconds}s`;
+    }, 1000);
+  } catch (err) {
+    alert('❌ Microphone access denied. Please allow microphone in browser settings.');
+  }
+}
+
+function stopRecording() {
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+    mediaRecorder.stop();
+    mediaRecorder.stream.getTracks().forEach(t => t.stop());
+  }
+  clearInterval(recordInterval);
+  document.getElementById('recordBtn').disabled = false;
+  document.getElementById('stopBtn').disabled = true;
+  document.getElementById('stopBtn').style.opacity = '0.5';
+  document.getElementById('recordTimer').style.display = 'none';
+}
+
+function previewAudio() {
+  const file = document.getElementById('psychAudioUpload').files[0];
+  if (file) {
+    document.getElementById('audioPreview').src = URL.createObjectURL(file);
+    document.getElementById('audioPreview').style.display = 'block';
+    recordedBlob = null;
+  }
+}
+
+async function analyzeAudio() {
+  const btn = document.getElementById('analyzeAudioBtn');
+  const fileInput = document.getElementById('psychAudioUpload');
+  const audioSource = recordedBlob || (fileInput.files[0] || null);
+  if (!audioSource) { alert('⚠️ Please record audio or upload an audio file first.'); return; }
+  btn.innerHTML = '⚙️ Transcribing with Whisper...';
+  btn.disabled = true;
+  try {
+    const formData = new FormData();
+    formData.append('audio', audioSource, audioSource.name || 'recording.wav');
+    const response = await fetch(`${API_URL}/analyze/audio`, { method: 'POST', body: formData });
+    if (!response.ok) throw new Error('Audio analysis failed');
+    const data = await response.json();
+    document.getElementById('transcribedText').textContent = data.transcribed_text;
+    document.getElementById('detectedLang').textContent = `Language detected: ${data.language}`;
+    document.getElementById('transcriptionBox').style.display = 'block';
+    document.getElementById('emotionalState').value = data.transcribed_text;
+    showPsychResults(data);
+    alert('✅ Audio analysed successfully!');
+  } catch (err) {
+    alert('❌ Audio analysis failed: ' + err.message);
+  } finally {
+    btn.innerHTML = '🎙️ Transcribe & Analyse Audio';
+    btn.disabled = false;
+  }
+}
+
+async function analyzePsychological() {
+  const emotionalState = document.getElementById('emotionalState').value.trim();
+  if (!emotionalState) { alert("⚠️ Please describe the patient's emotional state"); return; }
+  const btn = document.getElementById('analyzePsychBtn');
+  btn.innerHTML = '⚙️ Analysing with DistilBERT...';
+  btn.disabled = true;
+  try {
+    const response = await fetch(`${API_URL}/analyze/psychological`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: emotionalState })
+    });
+    if (!response.ok) throw new Error('Analysis failed');
+    const data = await response.json();
+    showPsychResults(data);
+    alert('✅ Assessment completed!');
+  } catch (error) {
+    alert('❌ Analysis failed: ' + error.message);
+  } finally {
+    btn.innerHTML = '🧠 Analyse Text with DistilBERT';
+    btn.disabled = false;
+  }
+}
+
+function showPsychResults(data) {
+  currentAnalysis = data;
+  document.getElementById('detectedCondition').textContent = data.condition || '-';
+  document.getElementById('conditionSeverity').textContent = data.severity || '-';
+  document.getElementById('conditionConfidence').textContent = data.confidence || '-';
+  document.getElementById('conditionTreatment').textContent = data.recommendation || '-';
+  if (data.detected_emotion && data.detected_emotion !== 'N/A (keyword mode)') {
+    document.getElementById('emotionLabel').textContent = data.detected_emotion;
+    document.getElementById('emotionBadge').style.display = 'block';
+  }
+  if (data.all_emotions && Object.keys(data.all_emotions).length > 0) {
+    document.getElementById('allEmotionBars').innerHTML = Object.entries(data.all_emotions)
+      .sort((a,b) => parseFloat(b[1]) - parseFloat(a[1]))
+      .map(([emotion, pct]) => `
+        <div style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px;">
+            <span style="font-weight:600;text-transform:capitalize;">${emotion}</span><span>${pct}</span>
+          </div>
+          <div style="background:#e0e0e0;border-radius:4px;height:8px;">
+            <div style="background:linear-gradient(90deg,#0A4D8C,#00A896);width:${pct};height:8px;border-radius:4px;"></div>
+          </div>
+        </div>`).join('');
+    document.getElementById('allEmotionsBox').style.display = 'block';
+  }
+  document.getElementById('psychResults').style.display = 'block';
+  // Auto speak results
+  setTimeout(() => speakPsychResults(), 600);
+}
+
+// ══════════════════════════════════════════════
+//  AI VOICE SYSTEM (Web Speech API)
+// ══════════════════════════════════════════════
+
+let currentUtterance = null;
+let voiceEnabled = true;
+
+// Inject floating voice control bar
+(function injectVoiceBar() {
+  const bar = document.createElement('div');
+  bar.id = 'voiceControlBar';
+  bar.innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span style="font-size:18px;">🤖</span>
+      <span style="font-weight:700;font-size:14px;">AI Voice</span>
+      <div id="voiceWave" style="display:none;gap:3px;align-items:flex-end;height:20px;">
+        ${[1,2,3,4,5].map(i=>`<div class="wave-bar" style="width:4px;background:white;border-radius:2px;animation:wave ${0.5+i*0.1}s ease-in-out infinite alternate;"></div>`).join('')}
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <label style="font-size:12px;font-weight:600;">Speed:</label>
+      <input type="range" id="voiceSpeed" min="0.6" max="1.4" step="0.1" value="0.95"
+        style="width:80px;accent-color:white;" oninput="updateSpeedLabel(this.value)">
+      <span id="speedLabel" style="font-size:12px;min-width:28px;">1x</span>
+      <button onclick="stopSpeaking()"
+        style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color:white;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;">
+        ⏹ Stop
+      </button>
+      <button onclick="toggleVoice()"  id="voiceToggleBtn"
+        style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color:white;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;">
+        🔊 ON
+      </button>
+    </div>
+  `;
+  bar.style.cssText = `
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+    background:linear-gradient(135deg,#0A4D8C,#00A896);
+    color:white;padding:14px 28px;border-radius:50px;
+    display:flex;align-items:center;gap:24px;
+    box-shadow:0 8px 32px rgba(10,77,140,0.4);
+    z-index:9999;font-family:'IBM Plex Sans',sans-serif;
+    white-space:nowrap;
+  `;
+  document.body.appendChild(bar);
+
+  // Wave animation style
+  const s = document.createElement('style');
+  s.textContent = `
+    @keyframes wave {
+      from { height: 4px; }
+      to   { height: 20px; }
+    }
+    #voiceWave { display:none; }
+    #voiceWave.active { display:flex !important; }
+  `;
+  document.head.appendChild(s);
+})();
+
+function updateSpeedLabel(val) {
+  document.getElementById('speedLabel').textContent = parseFloat(val).toFixed(1) + 'x';
+}
+
+function toggleVoice() {
+  voiceEnabled = !voiceEnabled;
+  const btn = document.getElementById('voiceToggleBtn');
+  btn.textContent = voiceEnabled ? '🔊 ON' : '🔇 OFF';
+  if (!voiceEnabled) stopSpeaking();
+}
+
+function stopSpeaking() {
+  window.speechSynthesis.cancel();
+  document.getElementById('voiceWave').classList.remove('active');
+}
+
+function speak(text) {
+  if (!voiceEnabled) return;
+  if (!window.speechSynthesis) { console.warn('Speech synthesis not supported'); return; }
+
+  stopSpeaking();
+
+  const utter = new SpeechSynthesisUtterance(text);
+  const speed = parseFloat(document.getElementById('voiceSpeed')?.value || 0.95);
+
+  // Pick best available voice
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v =>
+    v.name.includes('Google UK English Female') ||
+    v.name.includes('Microsoft Zira') ||
+    v.name.includes('Samantha') ||
+    v.name.includes('Karen') ||
+    (v.lang === 'en-US' && v.name.toLowerCase().includes('female'))
+  ) || voices.find(v => v.lang.startsWith('en')) || voices[0];
+
+  if (preferred) utter.voice = preferred;
+  utter.rate   = speed;
+  utter.pitch  = 1.05;
+  utter.volume = 1;
+
+  utter.onstart = () => document.getElementById('voiceWave').classList.add('active');
+  utter.onend   = () => document.getElementById('voiceWave').classList.remove('active');
+  utter.onerror = () => document.getElementById('voiceWave').classList.remove('active');
+
+  currentUtterance = utter;
+  window.speechSynthesis.speak(utter);
+}
+
+// Speak Physical Trauma results
+function speakPhysicalResults() {
+  const injury     = document.getElementById('detectedInjury')?.textContent || '';
+  const severity   = document.getElementById('injurySeverity')?.textContent || '';
+  const confidence = document.getElementById('injuryConfidence')?.textContent || '';
+  const rec        = document.getElementById('injuryRecommendation')?.textContent || '';
+  if (!injury || injury === '-') { alert('⚠️ No results to read yet. Please analyse an image first.'); return; }
+  speak(`Physical trauma analysis complete. Detected injury: ${injury}. Severity level: ${severity}. Confidence score: ${confidence}. Recommendation: ${rec}`);
+}
+
+// Speak Psychological results
+function speakPsychResults() {
+  const condition  = document.getElementById('detectedCondition')?.textContent || '';
+  const severity   = document.getElementById('conditionSeverity')?.textContent || '';
+  const confidence = document.getElementById('conditionConfidence')?.textContent || '';
+  const rec        = document.getElementById('conditionTreatment')?.textContent || '';
+  const emotion    = document.getElementById('emotionLabel')?.textContent || '';
+  if (!condition || condition === '-') { alert('⚠️ No results to read yet. Please analyse first.'); return; }
+  const emotionText = emotion ? `Dominant emotion detected: ${emotion}. ` : '';
+  speak(`Psychological assessment complete. ${emotionText}Detected condition: ${condition}. Severity level: ${severity}. Confidence score: ${confidence}. Recommended treatment: ${rec}`);
+}
+
+// Speak on page load — welcome message
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    speak('Welcome to TraumaSense A I. An intelligent trauma detection system powered by deep learning.');
+  }, 1500);
+});
+</script>
+</body>
+</html>
